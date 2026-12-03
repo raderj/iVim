@@ -18,19 +18,25 @@ through GitHub Actions; eventually install an independently identified test app.
 - No successful Xcode build or keyboard reproduction recorded yet. See WORK_LOG
   for the latest run results; update this statement when results become available.
 - First hosted build failed on Objective-C `BOOL` leaking into plain C through
-  `gui_ios.pro`. The declaration is now guarded by `__OBJC__`; rerun pending.
+  `gui_ios.pro`. The declaration is now guarded by `__OBJC__`. Run #4 passed that
+  point and found a legacy terminal callback cast; that cast is now omitted on iOS.
+- Current compile: [run #5](https://github.com/raderj/iVim/actions/runs/47048876084),
+  source commit `499d355135ec1d4cf7b8a22cb3ac854b4155471a`. Inspect its status before
+  starting another run; newer runs on this branch cancel earlier active runs.
 - Build scripts now refuse incomplete dependency directories and keep separate
   result bundles for local retries. `docs/BUILD.md` explains the completion marker.
 
-## Access and reproduction details still needed
+## Access and reproduction record
 
 - This session's GitHub integration could read the fork but returned 403 on writes.
   All changes were published through GitHub's authenticated web editor and fetched
   back for byte comparison. A new assistant should use its own authorized GitHub
   access; no credentials are stored in this repo or the workspace.
-- Confirm exact installed iVim app version separately from iOS version, and whether
-  the overlap occurs with Apple's keyboard, Sun Keys, or both. Those questions have
-  been sent to the user; no answer has been recorded yet.
+- User confirmed installed **iVim 2.55** and **iOS 27.2.1**; the overlap occurs with
+  **both Apple's built-in keyboard and Sun Keys**. The public 2.15 source therefore
+  differs from the affected app. Do not claim reproduction from source inspection.
+- Still record exact phone model, Sun Keys build, orientation, accessory-bar and
+  keyboard-height settings when running the device reproduction checklist.
 
 ## Findings that change the plan
 
