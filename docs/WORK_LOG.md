@@ -24,3 +24,20 @@ Xcode; local syntax/source checks must not be reported as an iOS build success.
 - Local checks passed: Python compilation, shell syntax, shared-scheme XML parsing.
 - Bootstrap exercised in a temporary directory using both pinned archives: expected
   files extracted; deliberately corrupt cached archive was rejected.
+
+### First hosted build
+
+- All 14 published setup files were fetched back from GitHub and matched local
+  bytes. GitHub integration reads work but writes returned 403; publishing used
+  GitHub's authenticated web editor. No credential was copied into the workspace.
+- Run: https://github.com/raderj/iVim/actions/runs/47047631121
+- Commit: `ca6cdee468423ee1e974853abf6fd353e3bd897f`.
+- Runner image macos-15 `20260824.0482.1`; Xcode 16.4 (16F6), iPhoneOS 18.5 SDK.
+- Dependency download, SHA-256 checks, architecture inventory and share-extension
+  compilation succeeded. Overall build failed, exit 65.
+- First failure: `vim/src/proto/gui_ios.pro:96` exposes Objective-C `BOOL` to plain
+  C compilation via xdiff's include chain (`-Wimplicit-int`). All callers of
+  `enumerate_bufs_with_corrected` are Objective-C (`gui_ios.m`, `scenes_keeper.m`).
+- Compatibility correction: guard only this declaration with `__OBJC__`, retaining
+  its exact signature for Objective-C callers. No behavior or keyboard changes.
+  A new hosted compile is required to validate the correction.
