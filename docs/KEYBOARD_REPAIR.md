@@ -1,5 +1,10 @@
 # iVim keyboard overlap repair
 
+**Paused at the source-version gate.** Read [SOURCE_STATUS.md](SOURCE_STATUS.md)
+and HANDOFF.md before implementing this plan. The public 2.15 fork builds, but no
+matching source for the affected 2.55 app has been located. The plan below is
+conditional, not authorization to silently replace 2.55 with an older fork.
+
 ## Objective and status
 
 Keep Vim's command line, status line, and active cursor visible above the keyboard on the user's iPhone, including when switching between Apple's keyboard and Sun Keys. Preserve the user's existing Vim configuration, mappings, and text-file workflow.
