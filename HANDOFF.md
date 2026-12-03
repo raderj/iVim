@@ -13,10 +13,24 @@ through GitHub Actions; eventually install an independently identified test app.
 - Public fork created: https://github.com/raderj/iVim
 - Upstream baseline `d09cbb5f47e9088bbbcc32bb2f43834f4a0cf880`.
 - Source, shared build scheme, checksum-pinned dependency bootstrap and bounded
-  unsigned-device feasibility workflow prepared.
+  unsigned-device feasibility workflow published and exercised on GitHub.
 - No app installed, no signing set up, no keyboard source changes yet.
 - No successful Xcode build or keyboard reproduction recorded yet. See WORK_LOG
   for the latest run results; update this statement when results become available.
+- First hosted build failed on Objective-C `BOOL` leaking into plain C through
+  `gui_ios.pro`. The declaration is now guarded by `__OBJC__`; rerun pending.
+- Build scripts now refuse incomplete dependency directories and keep separate
+  result bundles for local retries. `docs/BUILD.md` explains the completion marker.
+
+## Access and reproduction details still needed
+
+- This session's GitHub integration could read the fork but returned 403 on writes.
+  All changes were published through GitHub's authenticated web editor and fetched
+  back for byte comparison. A new assistant should use its own authorized GitHub
+  access; no credentials are stored in this repo or the workspace.
+- Confirm exact installed iVim app version separately from iOS version, and whether
+  the overlap occurs with Apple's keyboard, Sun Keys, or both. Those questions have
+  been sent to the user; no answer has been recorded yet.
 
 ## Findings that change the plan
 
@@ -47,7 +61,7 @@ build shortcut.
 
 ## Handoff prompt for Claude or another developer
 
-Continue https://github.com/raderj/iVim. Read AGENTS.md, HANDOFF.md and WORK_LOG.md
+Continue https://github.com/raderj/iVim. Read AGENTS.md, HANDOFF.md and docs/WORK_LOG.md
 before editing. Verify current HEAD and Actions status. First establish a baseline
 unsigned iOS device build; official dependency assets are pinned by SHA-256. They
 lack simulator slices. Then reproduce and fix keyboard/editor overlap while
