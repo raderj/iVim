@@ -8,6 +8,11 @@ This is an implementation handoff for any developer or coding assistant. It does
 
 The user's report is that iVim's command line is obscured by the keyboard after a phone upgrade. Do not treat this as a proven defect in Sun Keys or as a confirmed root cause in the public iVim source. Upstream's README warns that public source may differ from the App Store version.
 
+Confirmed by the user on 2026-12-02 PT: installed iVim **2.55**, iOS **27.2.1**;
+the command line is covered with **both Apple's built-in keyboard and Sun Keys**.
+The fork's public source identifies itself as 2.15. This version gap must be
+considered when interpreting any reproduction or a successful build.
+
 ## Scope and protection of existing work
 
 - Use a separately named app with a distinct bundle identifier and app-group identifier. Do not replace the App Store iVim installation or reuse its storage identity.
