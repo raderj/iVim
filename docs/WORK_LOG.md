@@ -77,3 +77,19 @@ Xcode; local syntax/source checks must not be reported as an iOS build success.
 - Command-line overlap occurs with **both Apple's built-in keyboard and Sun Keys**.
 - These are user-reported observations, not an automated or direct device test.
   Public source identifies itself as 2.15, so App Store parity is not established.
+
+### Successful compilation and source-version pause
+
+- Run #5 completed successfully, including unsigned device compile, diagnostic
+  upload and cleanup. Log contains `** BUILD SUCCEEDED **`.
+- Source commit: `499d355135ec1d4cf7b8a22cb3ac854b4155471a`.
+- Artifact: `feasibility-47048876084`, 259,613 bytes, ID `15690929470`, 3-day retention.
+- This proves compilation only. No simulator/phone test or keyboard fix exists.
+- User asked whether work was starting forty builds behind the installed app.
+  Acknowledged public source's 2.15 label versus installed 2.55, clarified that
+  version labels do not establish a build count, and paused further app patches.
+- Checked upstream branches, tags and release metadata. No 2.55 source found.
+  Issue #281, "GitHub Lags App Store", asks this exact question and remains open
+  with zero comments. Source provenance is now the next gate, ahead of layout work.
+- Added SOURCE_STATUS.md so a successor does not interpret this fork as the
+  source of the installed app. No maintainer contact was made.
