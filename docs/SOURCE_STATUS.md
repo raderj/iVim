@@ -6,6 +6,8 @@ Checked 2026-12-02 PT. Keyboard implementation is paused while this is resolved.
 
 - The user runs iVim **2.55** on iOS **27.2.1**, with command-line overlap using
   both Apple's keyboard and Sun Keys.
+- The user reports that the overlap persists with launch arguments `-u NONE`.
+  Their vimrc is unlikely to be the sole cause. No direct device test was done.
 - The public source cloned from `terrychou/iVim` has marketing version **2.15**
   in its Xcode project and default-branch commit
   `d09cbb5f47e9088bbbcc32bb2f43834f4a0cf880` dated 2020-12-30.
@@ -25,6 +27,44 @@ Conclusion: **no public source corresponding to 2.55 was located**. This is not
 proof that the source cannot be obtained, or evidence of a maintainer's motives.
 The gap from 2.15 to 2.55 does not establish exactly forty builds. It does make
 feature parity and the relevance of the old keyboard implementation uncertain.
+
+## What the version gap contains
+
+The version number alone overstates precision. The public project's 2.15 version
+field dates to commit `6b13ed53c2d77e010dda2bff66e7e449b9fd486c` (2020-02-26).
+The default branch includes later code, through the Ctrl-to-Esc merge
+`fe7a03e485da96544c747e9fbf87a32235f171be` (2020-05-14). Its final 2020-12-30 commit
+changes only README.md. We cannot equate the snapshot to an exact App Store build.
+The bundled Vim core identifies as 8.1, with patch 2110 at the top of version.c.
+
+Selected later App Store release notes provide a feature map, not source patches:
+
+| Versions | Documented changes |
+| --- | --- |
+| 2.27-2.29 | Reworked external documents, sharing and empty-file handling. |
+| 2.29-2.31 | Multiple windows, graphical file browser, Shortcuts and Markdown preview. |
+| 2.40 | Native version control through iVim Pro. |
+| 2.41-2.43, 2.51 | Keyboard behavior fixes, including alerts obscured by the keyboard. |
+| 2.45-2.47 | New font interface, finer sizes and display fixes. |
+| 2.53-2.54 | Shell aliases, sequences, session changes and crash fixes. |
+| 2.55 | Preview themes and web preview window. |
+
+Source: https://apps.apple.com/us/app/ivim/id1266544660 (Version History).
+These notes do not identify the cause of the currently reported overlap.
+
+Static inspection found a single AppDelegate-owned UIWindow and manual keyboard
+frame resizing, without UIKit scene lifecycle integration, in the public snapshot.
+No implementation of the later preview or native version-control UI was located.
+The README advertises iplug, but searching app/Vim sources did not find its command
+implementation. README feature claims therefore cannot establish code parity.
+These are inspection findings, not runtime checks or proof of every missing feature.
+
+For this user's plain-text workflow, external-file reliability and keyboard/layout
+behavior are the most consequential uncertainties. Some later optional interfaces
+may be dispensable, but that does not remove the need to test opening, saving,
+reopening, netrw and custom keymaps in an isolated test app. No decision to resume
+older-source implementation has been made. An exact changed-file or line-count
+comparison requires the missing source corresponding to 2.55.
 
 ## Completed work and its limits
 
@@ -50,7 +90,8 @@ Possible maintainer inquiry (draft only; not sent):
 > Is source corresponding to App Store iVim 2.55 available, including the matching
 > dependency/build instructions? The public Xcode project identifies itself as
 > 2.15. We are investigating keyboard overlap on iOS 27.2.1 with both Apple's
-> keyboard and a third-party keyboard and would like to fix the matching version.
+> keyboard and a third-party keyboard, also reported with `-u NONE`, and would
+> like to fix the matching version.
 
 ## References
 
