@@ -108,3 +108,13 @@ Xcode; local syntax/source checks must not be reported as an iOS build success.
 - No matching 2.55 source was found; exact code diffs remain unavailable. No app
   source changed, no build launched, no maintainer contacted. Keyboard work stays
   paused pending the source-version decision.
+
+### Maintainer source request sent
+
+- 2026-12-02 PT: user explicitly asked to send the inquiry they had reviewed.
+- Verified the maintainer's contact in the official iVim terms, then sent the
+  source/dependency request by Gmail. Gmail returned the Sent label successfully.
+- Message states installed version 2.55, iOS 27.2.1, overlap with Apple and Sun Keys
+  keyboards, and persistence with `-u NONE`. No attachments or private documents.
+- No reply received as of this update. No GitHub issue/comment was posted. Do not
+  duplicate the request. App implementation remains paused at the source decision.
