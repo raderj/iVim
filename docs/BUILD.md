@@ -22,6 +22,20 @@ export DEVELOPER_DIR=/Applications/Xcode_16.4.app/Contents/Developer
 bash scripts/build-device.sh
 ```
 
+Dependency extraction is staged and published only after completion. A hidden
+`.ivim-upstream-v1.0.sha256` marker records the archive hash. Existing directories
+with a matching marker are retained; unmarked or mismatched directories cause a
+non-destructive stop. Inspect such a directory and move it aside to a separate
+backup location before retrying. The marker records successful extraction, not a
+fresh integrity check of every extracted file. The cached archive is hash-checked
+on every run.
+
+Each build invocation creates a distinct
+`build/device-build-<UTC timestamp>-<process ID>.xcresult`, so local retries do not
+fail merely because an earlier result bundle exists. `build/device-build.log` and
+`build/xcode-version.txt` describe the latest invocation; retain earlier logs
+separately when needed.
+
 CI: Actions > Build feasibility > Run workflow, branch master. A relevant source
 push also triggers one job. Standard `macos-15-intel`, Xcode 16.4, 20-minute limit,
 3-day diagnostic artifact retention. No secret or Apple login is needed.
