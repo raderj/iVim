@@ -85,12 +85,20 @@ If unavailable, an older fork is a separate maintenance project: assess missing
 features and runtime regressions explicitly before the user chooses that path.
 Do not frame it as simply patching the app already installed on the phone.
 
-Possible maintainer inquiry (draft only; not sent):
+Maintainer inquiry sent by email on 2026-12-02 PT with explicit user authorization.
+Gmail confirmed the message in Sent. Recipient was the contact published in the
+maintainer's [official terms](https://github.com/terrychou/docs/blob/master/ivim-terms-of-use.md).
+No reply received as of this update. No other maintainer message was posted.
+App implementation remains paused pending the source-version decision.
+
+Subject: iVim 2.55 source request — keyboard overlap on iOS 27.2.1
+
+Sent inquiry (greeting and signature omitted):
 
 > Is source corresponding to App Store iVim 2.55 available, including the matching
 > dependency/build instructions? The public Xcode project identifies itself as
 > 2.15. We are investigating keyboard overlap on iOS 27.2.1 with both Apple's
-> keyboard and a third-party keyboard, also reported with `-u NONE`, and would
+> keyboard and a third-party keyboard (Sun Keys), also reported with `-u NONE`, and would
 > like to fix the matching version.
 
 ## References
