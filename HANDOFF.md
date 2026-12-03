@@ -2,6 +2,11 @@
 
 Last updated: 2026-12-02 (America/Los_Angeles).
 
+**Current priority: resolve the source-version gap before further app patches.**
+The user challenged proceeding from public 2.15 while running 2.55. Keyboard
+implementation is paused. A successful build of this fork does not reproduce or
+repair the installed app. See [SOURCE_STATUS.md](docs/SOURCE_STATUS.md).
+
 ## Goal
 
 Fix the keyboard covering Vim's command line on a newer iPhone, preserving existing
@@ -15,14 +20,14 @@ through GitHub Actions; eventually install an independently identified test app.
 - Source, shared build scheme, checksum-pinned dependency bootstrap and bounded
   unsigned-device feasibility workflow published and exercised on GitHub.
 - No app installed, no signing set up, no keyboard source changes yet.
-- No successful Xcode build or keyboard reproduction recorded yet. See WORK_LOG
-  for the latest run results; update this statement when results become available.
+- Unsigned iOS-device compilation succeeded. No simulator or phone test, keyboard
+  reproduction, installation, or layout fix has happened.
 - First hosted build failed on Objective-C `BOOL` leaking into plain C through
   `gui_ios.pro`. The declaration is now guarded by `__OBJC__`. Run #4 passed that
   point and found a legacy terminal callback cast; that cast is now omitted on iOS.
-- Current compile: [run #5](https://github.com/raderj/iVim/actions/runs/47048876084),
-  source commit `499d355135ec1d4cf7b8a22cb3ac854b4155471a`. Inspect its status before
-  starting another run; newer runs on this branch cancel earlier active runs.
+- Successful compile: [run #5](https://github.com/raderj/iVim/actions/runs/47048876084),
+  source commit `499d355135ec1d4cf7b8a22cb3ac854b4155471a`, Xcode 16.4 / iOS 18.5 SDK.
+  This does not establish behavior on the user's iOS 27.2.1 runtime.
 - Build scripts now refuse incomplete dependency directories and keep separate
   result bundles for local retries. `docs/BUILD.md` explains the completion marker.
 
@@ -59,19 +64,23 @@ through GitHub Actions; eventually install an independently identified test app.
 
 ## Immediate next step
 
-Run/inspect the Build feasibility workflow, resolve its first reproducible build
-error without changing Vim behavior, and log the result. When baseline compilation
-works, establish reproduction/instrumentation and resolve simulator dependencies
-or use a separately signed diagnostic phone build. Avoid feature deletion as a
-build shortcut.
+Find source corresponding to 2.55 or establish whether the maintainer can provide
+it. No matching public source was located in the initial official-source check;
+upstream issue #281 raises the same concern and has no reply. Do not silently
+continue this as though it were a patch to 2.55. If matching source cannot be
+obtained, explain the feature/regression cost of maintaining an older fork before
+choosing that materially different route with the user. The build setup remains
+available if that route is chosen. Do not contact anyone without user instruction.
 
 ## Handoff prompt for Claude or another developer
 
 Continue https://github.com/raderj/iVim. Read AGENTS.md, HANDOFF.md and docs/WORK_LOG.md
-before editing. Verify current HEAD and Actions status. First establish a baseline
-unsigned iOS device build; official dependency assets are pinned by SHA-256. They
-lack simulator slices. Then reproduce and fix keyboard/editor overlap while
-preserving Vim behavior. Use synthetic documents and isolated app identity; keep
+before editing. Verify current HEAD and Actions status. First locate source
+matching the installed iVim 2.55, or resolve the source-version decision
+with the user. The older 2.15 fork already compiles unsigned on GitHub (run #5),
+but keyboard work is paused and simulator libraries are missing. Read
+docs/SOURCE_STATUS.md before proposing further app changes. Use synthetic
+documents and isolated app identity for any later testing; keep
 private files and signing data out of the public repo. Update the handoff after
 each meaningful step. Report compilation, simulator checks, and phone validation
 separately. Do not claim a fix from code inspection alone.
