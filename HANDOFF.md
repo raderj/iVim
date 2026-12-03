@@ -6,6 +6,8 @@ Last updated: 2026-12-02 (America/Los_Angeles).
 The user challenged proceeding from public 2.15 while running 2.55. Keyboard
 implementation is paused. A successful build of this fork does not reproduce or
 repair the installed app. See [SOURCE_STATUS.md](docs/SOURCE_STATUS.md).
+The user-authorized source request was sent to the maintainer on 2026-12-02 PT;
+no reply has been received as of this update.
 
 ## Goal
 
@@ -77,6 +79,8 @@ continue this as though it were a patch to 2.55. If matching source cannot be
 obtained, explain the feature/regression cost of maintaining an older fork before
 choosing that materially different route with the user. The build setup remains
 available if that route is chosen. Do not contact anyone without user instruction.
+The initial maintainer email has now been sent with explicit user authorization;
+do not duplicate it. Check for a response when continuing this task.
 
 ## Handoff prompt for Claude or another developer
 
