@@ -41,3 +41,19 @@ Xcode; local syntax/source checks must not be reported as an iOS build success.
 - Compatibility correction: guard only this declaration with `__OBJC__`, retaining
   its exact signature for Objective-C callers. No behavior or keyboard changes.
   A new hosted compile is required to validate the correction.
+
+### Repeat-build hardening
+
+- Dependency extraction now stages output, records the pinned archive hash in a
+  completion marker, then renames the completed directory into place. Existing
+  unmarked/mismatched directories are refused without changing them.
+- Each build invocation has a timestamp/PID result-bundle name. The existing
+  workflow artifact glob retains these bundles; latest text logs keep their names.
+- Local validation: both official archives extracted and reused; corrupt cache,
+  unmarked partial directory, and mismatched marker rejected. Injected extraction
+  failure left no final directory and cleaned staging. Two mocked xcodebuild
+  invocations selected distinct result paths. Python AST, Bash syntax and whitespace
+  checks passed. Mock checks are not Xcode compilation.
+- Runs #2 (`47048013226`) and #3 (`47048125656`) were automatically cancelled by
+  newer source commits. Run #4 (`47048146442`) tests the combined compatibility
+  correction and retry improvements at `c0aefb5733731451a834258f6ea0106f979f72e8`.
