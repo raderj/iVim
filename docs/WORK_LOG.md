@@ -57,3 +57,23 @@ Xcode; local syntax/source checks must not be reported as an iOS build success.
 - Runs #2 (`47048013226`) and #3 (`47048125656`) were automatically cancelled by
   newer source commits. Run #4 (`47048146442`) tests the combined compatibility
   correction and retry improvements at `c0aefb5733731451a834258f6ea0106f979f72e8`.
+
+### Second compiler compatibility issue
+
+- Run #4 completed with exit 65. The prior BOOL error is absent; compilation
+  proceeded to `term.c`, where three tputs calls failed type checking.
+- iVim's bundled `termlib.pro` and `termlib.c` declare a `void(unsigned int)`
+  callback, matching `out_char_nf`. The legacy `TPUTSFUNCAST` macro unnecessarily
+  cast it to `int (*)()`, which modern Clang rejects.
+- Correction: on `FEAT_GUI_IOS`, use the callback directly. Other platforms retain
+  their existing handling. This preserves the terminal output implementation.
+  A new hosted compile is required; no keyboard behavior has been changed.
+- Run #5: https://github.com/raderj/iVim/actions/runs/47048876084 at source commit
+  `499d355135ec1d4cf7b8a22cb3ac854b4155471a` checks that callback correction.
+
+### User-confirmed reproduction environment
+
+- Installed iVim app: **2.55**. iOS: **27.2.1**.
+- Command-line overlap occurs with **both Apple's built-in keyboard and Sun Keys**.
+- These are user-reported observations, not an automated or direct device test.
+  Public source identifies itself as 2.15, so App Store parity is not established.
