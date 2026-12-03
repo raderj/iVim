@@ -93,3 +93,18 @@ Xcode; local syntax/source checks must not be reported as an iOS build success.
   with zero comments. Source provenance is now the next gate, ahead of layout work.
 - Added SOURCE_STATUS.md so a successor does not interpret this fork as the
   source of the installed app. No maintainer contact was made.
+
+### Clean configuration result and version comparison
+
+- User answered yes when asked whether overlap remained after launching the
+  installed app with `-u NONE`. Recorded as user-reported, not a direct device test.
+  This makes vimrc an unlikely sole cause, without proving an app/OS root cause.
+- Compared official App Store version history with the public tree and GitHub
+  commits API. Expanded SOURCE_STATUS.md with a feature map and source limits.
+- Project version 2.15 was set in February 2020; May 2020 code changes are present,
+  while the last December commit only changes README. The snapshot is not proven
+  identical to a particular App Store 2.15 build. Local history is shallow; path
+  history conclusions were checked through GitHub, not inferred from its boundary.
+- No matching 2.55 source was found; exact code diffs remain unavailable. No app
+  source changed, no build launched, no maintainer contacted. Keyboard work stays
+  paused pending the source-version decision.
