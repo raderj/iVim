@@ -66,3 +66,19 @@ separately built simulator libraries or a clearly scoped diagnostic harness.
 Use `docs/WORK_LOG.md` and `HANDOFF.md` for actual run status. Download diagnostic
 artifacts promptly (expire after 3 days); commit only short, non-sensitive failure
 summaries under docs. A successful build is not an acceptance-test pass.
+
+Each run's artifact is named `feasibility-<run_id>` and contains the latest text
+build log, environment/architecture records, and Xcode result bundle. Open the
+run's Summary page and download it under Artifacts. With an independently
+authenticated GitHub CLI, for example:
+
+```sh
+gh run view 47048146442 --repo raderj/iVim
+# Only after a completed failure:
+gh run view 47048146442 --repo raderj/iVim --log-failed
+gh run download 47048146442 --repo raderj/iVim --dir /tmp/ivim-run-47048146442
+```
+
+Inspect the latest run before dispatching another: the concurrency policy cancels
+an older active run on the same branch. The example ID above is run #4; use the
+latest ID recorded in HANDOFF/WORK_LOG when continuing.
