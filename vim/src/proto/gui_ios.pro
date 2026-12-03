@@ -93,7 +93,10 @@ void gui_mch_post_balloon(BalloonEval *beval, char_u *mesg);
 
 void ex_ios_cmds(exarg_T *eap);
 
+#ifdef __OBJC__
+// This block callback is used only by Objective-C callers; BOOL is not a C type.
 void enumerate_bufs_with_corrected(void (^task)(buf_T *, char_u *, BOOL));
+#endif
 void ivim_append_shell_cmds_matching(char_u *pat, garray_T *matches);
 
 // input method
