@@ -1,0 +1,56 @@
+name: Build feasibility
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/build-feasibility.yml'
+      - 'scripts/**'
+      - 'iVim.xcodeproj/**'
+      - 'iVim/**'
+      - 'vim/src/**'
+      - 'iVimShare/**'
+permissions:
+  contents: read
+concurrency:
+  group: build-feasibility-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  device-compile:
+    # Standard public runner; no paid larger runner, signing secrets, or device access.
+    runs-on: macos-15-intel
+    timeout-minutes: 20
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Record environment
+        run: |
+          mkdir -p build
+          sw_vers > build/environment.txt
+          xcodebuild -version >> build/environment.txt
+          git rev-parse HEAD >> build/environment.txt
+      - name: Fetch checksum-pinned upstream dependencies
+        run: python3 scripts/bootstrap-dependencies.py
+      - name: Record framework architectures
+        run: |
+          for framework in Frameworks/*.framework; do
+            binary="$framework/$(basename "$framework" .framework)"
+            file "$binary"
+            xcrun lipo -info "$binary"
+          done > build/framework-architectures.txt
+      - name: Compile unsigned device build
+        run: bash scripts/build-device.sh
+      - name: Preserve diagnostic logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: feasibility-${{ github.run_id }}
+          path: |
+            build/*.txt
+            build/*.log
+            build/*.xcresult
+          retention-days: 3
+          if-no-files-found: warn
