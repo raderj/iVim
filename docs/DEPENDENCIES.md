@@ -1,5 +1,10 @@
 # iVim dependency audit
 
+For current setup, use the scripts in [BUILD.md](BUILD.md). This document records
+the original upstream audit. Its manual extraction/path-normalization suggestions
+below have already been implemented by the fork's bootstrap and project changes;
+do not repeat them or bypass the bootstrap's completion checks.
+
 Audited upstream commit `d09cbb5f47e9088bbbcc32bb2f43834f4a0cf880` (2020-12-30). This is a build-feasibility record, not confirmation of a working app or Simulator build.
 
 ## Confirmed acquisition route
