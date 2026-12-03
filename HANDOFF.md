@@ -40,12 +40,18 @@ through GitHub Actions; eventually install an independently identified test app.
 - User confirmed installed **iVim 2.55** and **iOS 27.2.1**; the overlap occurs with
   **both Apple's built-in keyboard and Sun Keys**. The public 2.15 source therefore
   differs from the affected app. Do not claim reproduction from source inspection.
+- User also confirmed the overlap persists after the suggested launch with
+  `-u NONE`. This makes their vimrc an unlikely sole cause; it does not establish
+  which app or OS layout code is responsible. This remains user-reported testing.
 - Still record exact phone model, Sun Keys build, orientation, accessory-bar and
   keyboard-height settings when running the device reproduction checklist.
 
 ## Findings that change the plan
 
 1. Public source is old (project 2.15); README warns of App Store divergence.
+   The version field is stale relative to some public 2020 changes: do not treat
+   this snapshot as an exact tagged App Store 2.15. See the feature comparison
+   in docs/SOURCE_STATUS.md. No exact 2.15-to-2.55 code diff is available.
 2. Missing binary frameworks are available in upstream release v1.0, not git.
 3. The release binaries are ARM iOS-device libraries, not simulator libraries.
    Thus the first build is a device compile, not a runnable simulator test.
