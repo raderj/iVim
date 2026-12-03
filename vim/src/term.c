@@ -41,7 +41,8 @@
  * A few linux systems define outfuntype in termcap.h to be used as the third
  * argument for tputs().
  */
-# ifdef VMS
+# if defined(VMS) || defined(FEAT_GUI_IOS)
+/* iVim's bundled termlib already takes out_char_nf's void(unsigned) signature. */
 #  define TPUTSFUNCAST
 # else
 #  ifdef HAVE_OUTFUNTYPE
