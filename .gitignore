@@ -1,0 +1,12 @@
+# Reproducibly downloaded upstream assets; never commit binaries or personal files.
+/Frameworks/
+/Resources/
+/.cache/
+/build/
+/DerivedData/
+*.xcresult
+*.ipa
+*.p12
+*.mobileprovision
+.DS_Store
+__pycache__/
